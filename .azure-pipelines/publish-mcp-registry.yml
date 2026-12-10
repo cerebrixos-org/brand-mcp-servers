@@ -31,6 +31,8 @@ stages:
       - stage: Publish
         dependsOn: Validate
         condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq(variables['Build.SourceBranch'], 'refs/heads/claude/project-thread-i0umu7')))
+        variables:
+          - group: mcp-registry-publishing
         jobs:
           - deployment: PublishRegistry
             environment: mcp-registry-production
