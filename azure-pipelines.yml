@@ -1,5 +1,14 @@
-trigger: none
-pr: none
+trigger:
+  branches:
+    include:
+      - main
+      - claude/project-thread-i0umu7
+pr:
+  autoCancel: true
+  drafts: false
+  branches:
+    include:
+      - '*'
 
 pool:
   vmImage: ubuntu-24.04
@@ -10,6 +19,11 @@ steps:
   - task: UsePythonVersion@0
     inputs:
       versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      python -m pip install 'jsonschema>=4,<5'
+      python scripts/check_listings.py
+    displayName: Check listing completeness and official registry schemas
   - bash: |
       set -euo pipefail
       python - <<'PY'
@@ -23,4 +37,4 @@ steps:
               raise SystemExit(f'{manifest}: expected a JSON object')
           print(manifest)
       PY
-    displayName: Validate MCP registry manifests
+    displayName: Validate all registry JSON manifests
