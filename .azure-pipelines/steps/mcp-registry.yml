@@ -60,7 +60,7 @@ steps:
             exit 0
           fi
           if [ -z "${MCP_REGISTRY_GITHUB_TOKEN:-}" ] || [[ "$MCP_REGISTRY_GITHUB_TOKEN" == '$('* ]]; then
-            echo "Configure the secret MCP_REGISTRY_GITHUB_TOKEN for an organization owner with read:org."
+            echo "Configure protected group mcp-registry-publishing and Key Vault secret mcp-registry-github-token for an organization owner with read:org."
             exit 1
           fi
           umask 077
@@ -74,4 +74,4 @@ steps:
           done < "$selected"
         displayName: Publish the selected organization namespace listings
         env:
-          MCP_REGISTRY_GITHUB_TOKEN: $(MCP_REGISTRY_GITHUB_TOKEN)
+          MCP_REGISTRY_GITHUB_TOKEN: $(mcp-registry-github-token)
