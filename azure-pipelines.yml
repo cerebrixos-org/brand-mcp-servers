@@ -1,0 +1,40 @@
+trigger:
+  branches:
+    include:
+      - main
+      - claude/project-thread-i0umu7
+pr:
+  autoCancel: true
+  drafts: false
+  branches:
+    include:
+      - '*'
+
+pool:
+  vmImage: ubuntu-24.04
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      python -m pip install 'jsonschema>=4,<5'
+      python scripts/check_listings.py
+    displayName: Check listing completeness and official registry schemas
+  - bash: |
+      set -euo pipefail
+      python - <<'PY'
+      import json
+      from pathlib import Path
+      manifests = sorted(Path('.').glob('*/server.json')) + sorted(Path('.').glob('*/glama.json'))
+      if not manifests:
+          raise SystemExit('No registry manifests found')
+      for manifest in manifests:
+          if not isinstance(json.loads(manifest.read_text(encoding='utf-8')), dict):
+              raise SystemExit(f'{manifest}: expected a JSON object')
+          print(manifest)
+      PY
+    displayName: Validate all registry JSON manifests
