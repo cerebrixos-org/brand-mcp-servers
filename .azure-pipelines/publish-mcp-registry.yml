@@ -1,0 +1,46 @@
+# Native manual replacement for .github/workflows/publish-mcp-registry.yml.
+# Validation is the default and never authenticates or publishes.
+trigger: none
+pr: none
+lockBehavior: sequential
+
+parameters:
+  - name: products
+    displayName: Product folders separated by spaces
+    type: string
+    default: 'trazio hyperlake pulselake'
+  - name: publishRegistry
+    displayName: Publish after validation
+    type: boolean
+    default: false
+
+pool:
+  vmImage: ubuntu-24.04
+
+stages:
+  - stage: Validate
+    jobs:
+      - job: ValidateListings
+        timeoutInMinutes: 15
+        steps:
+          - template: steps/mcp-registry.yml
+            parameters:
+              products: ${{ parameters.products }}
+
+  - ${{ if eq(parameters.publishRegistry, true) }}:
+      - stage: Publish
+        dependsOn: Validate
+        condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq(variables['Build.SourceBranch'], 'refs/heads/claude/project-thread-i0umu7')))
+        jobs:
+          - deployment: PublishRegistry
+            environment: mcp-registry-production
+            timeoutInMinutes: 15
+            strategy:
+              runOnce:
+                deploy:
+                  steps:
+                    - download: none
+                    - template: steps/mcp-registry.yml
+                      parameters:
+                        products: ${{ parameters.products }}
+                        publish: true
