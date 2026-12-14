@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "cerebrixos-expert-desk": {
+      "type": "streamableHttp",
+      "url": "https://cerebrixos.com/mcp",
+      "disabled": false
+    }
+  }
+}
