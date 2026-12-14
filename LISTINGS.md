@@ -49,7 +49,10 @@ Check that each metadata response names the exact endpoint in its resource field
 - [Expert Desk registry preparation](https://github.com/cerebrixos-org/brand-mcp-servers/pull/11) is separate from publication. Verify the registry version and endpoint before marking it live.
 - The [combined hosted directory request](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/340) was closed and replaced by the individual requests above. Shared numbers indicate one Core entry.
 - MCP.Directory reports the repository was already submitted. PulseMCP has paused new submissions. MCP Market offered only paid submissions on December 14.
-- Kiro, Gemini CLI, VS Code and Windsurf installation instructions are in the [README](README.md). Client configuration alone does not establish marketplace approval.
+- [Kiro Registry](https://kiro.dev/mcp/) received five submissions on December 14. HyperLake, PulseLake Experience Ops, Trazio, Watchtower and CerebrixOS Expert Desk are awaiting review. Forward Deployed is named in the Core submission. [Install links](README.md#install-in-kiro) are available independently.
+- [Remote MCP Servers #2582](https://github.com/jaw9c/awesome-remote-mcp-servers/pull/2582) is open for five services. Check the [older request](https://github.com/jaw9c/awesome-remote-mcp-servers/pull/1101) before updating.
+- Gemini CLI, VS Code, Windsurf, Zed, Raycast, Goose and Continue installation instructions are in the [README](README.md). Client configuration alone does not establish marketplace approval.
+- [Azure registry pipeline](.azure-pipelines/publish-mcp-registry.yml) validated the Expert Desk manifest on December 14. Registry publication still pending. Use the default branch and select only the intended folder.
 - For every release, validate manifests with `python3 scripts/check_listings.py`, compare registry URLs and versions, then update the relevant row with a public receipt or listing. Leave unknown statuses unconfirmed.
 
 <details>
