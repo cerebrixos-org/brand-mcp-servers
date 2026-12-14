@@ -33,6 +33,13 @@ Glama statuses reflect its own automated checks on December 14, 2026. A failed c
 
 Check that each metadata response names the exact endpoint in its resource field. This checks discovery only. For an end-to-end check, use a designated test workspace, complete OAuth, list tools and verify a non-billable read. Record the date and outcome separately. Never commit credentials, reviewer accounts or private workspace data.
 
+## Directory coverage
+
+- [HyzenPro](https://hyzenpro.com/submit-mcp-server/) confirmed five free submissions on December 14. HyperLake, PulseLake Experience Ops, Trazio, Watchtower and Expert Desk are awaiting editorial review. Forward Deployed is an alternate address for Core.
+- MCP Servers Atlas lists [HyperLake](https://mcpserversatlas.com/mcp-server/hyperlake-mcp), [PulseLake Experience Ops](https://mcpserversatlas.com/mcp-server/pulselake-experience-ops-mcp), [Trazio](https://mcpserversatlas.com/mcp-server/trazio-mcp), [Watchtower](https://mcpserversatlas.com/mcp-server/watchtower-io-github-cerebrixos-org-mcp) and [Forward Deployed](https://mcpserversatlas.com/mcp-server/forward-deployed-mcp). Expert Desk entered review on December 14.
+- [GitHub MCP Registry onboarding](https://github.com/github/github-mcp-server/discussions/1257) requested for the five upstream registry entries. Curation pending.
+- [LobeHub](scripts/lobehub.mjs) publication requires the marketplace CLI on the browser host. Preview with `node scripts/lobehub.mjs`. Publication unconfirmed.
+
 ## Review receipts
 
 | Connector | Hosted MCP Servers | Cline | TensorBlock |
