@@ -1,0 +1,77 @@
+parameters:
+  - name: products
+    type: string
+  - name: publish
+    type: boolean
+    default: false
+
+steps:
+  - checkout: self
+    persistCredentials: false
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      python -m pip install 'jsonschema>=4,<5'
+      python scripts/check_listings.py
+      bin="$AGENT_TEMPDIRECTORY/mcp-publisher-bin"
+      mkdir -p "$bin"
+      archive="$bin/publisher.tar.gz"
+      curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-time 180 \
+        https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz -o "$archive"
+      echo "d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  $archive" | sha256sum --check -
+      tar --no-same-owner --no-same-permissions -xzf "$archive" -C "$bin" mcp-publisher
+      "$bin/mcp-publisher" --help >/dev/null
+      python - <<'PY'
+      import json, os, re
+      from pathlib import Path
+      root = Path.cwd().resolve()
+      selected = []
+      products = os.environ["PRODUCTS"].split()
+      if not products:
+          raise SystemExit("Select at least one product folder")
+      for product in dict.fromkeys(products):
+          if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", product):
+              raise SystemExit("Invalid product folder")
+          folder = (root / product).resolve()
+          if folder.parent != root or not (folder / "server.json").is_file():
+              raise SystemExit(f"Missing product manifest: {product}")
+          name = json.loads((folder / "server.json").read_text())["name"]
+          if not name.startswith("io.github.cerebrixos-org/"):
+              print(f"Skipping {product}: its domain namespace requires separate DNS sign-in")
+              continue
+          selected.append(product)
+      (Path(os.environ["AGENT_TEMPDIRECTORY"]) / "mcp-selected.txt").write_text(
+          "".join(product + "\n" for product in selected))
+      PY
+      while IFS= read -r product; do
+        "$bin/mcp-publisher" validate "$product/server.json"
+      done < "$AGENT_TEMPDIRECTORY/mcp-selected.txt"
+    displayName: Validate selected listings with the pinned official publisher
+    env:
+      PRODUCTS: ${{ parameters.products }}
+  - ${{ if eq(parameters.publish, true) }}:
+      - bash: |
+          set -euo pipefail
+          selected="$AGENT_TEMPDIRECTORY/mcp-selected.txt"
+          if [ ! -s "$selected" ]; then
+            echo "No GitHub namespace products selected."
+            exit 0
+          fi
+          if [ -z "${MCP_REGISTRY_GITHUB_TOKEN:-}" ] || [[ "$MCP_REGISTRY_GITHUB_TOKEN" == '$('* ]]; then
+            echo "Configure protected group mcp-registry-publishing and Key Vault secret mcp-registry-github-token for an organization owner with read:org."
+            exit 1
+          fi
+          umask 077
+          export HOME="$AGENT_TEMPDIRECTORY/mcp-publisher-home-$BUILD_BUILDID-$SYSTEM_JOBATTEMPT"
+          mkdir -p "$HOME"
+          publisher="$AGENT_TEMPDIRECTORY/mcp-publisher-bin/mcp-publisher"
+          trap '"$publisher" logout >/dev/null 2>&1 || true; rm -f "$HOME/.config/mcp-publisher/token.json" "$HOME/.mcp_publisher_token"' EXIT
+          "$publisher" login github --token "$MCP_REGISTRY_GITHUB_TOKEN"
+          while IFS= read -r product; do
+            "$publisher" publish "$BUILD_SOURCESDIRECTORY/$product/server.json"
+          done < "$selected"
+        displayName: Publish the selected organization namespace listings
+        env:
+          MCP_REGISTRY_GITHUB_TOKEN: $(mcp-registry-github-token)
