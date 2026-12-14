@@ -1,4 +1,47 @@
-# Directory listings
+# MCP publishing inventory
+
+Last checked 2026-12-14. Use this table for current distribution. The November notes below are historical.
+
+All six connectors use hosted Streamable HTTP and browser OAuth. Sign in with a product account and workspace access. Pricing and permissions depend on the product. Expert Desk and Forward Deployed share Core. Choose one in each client.
+
+## Distribution
+
+| Product | Official MCP Registry | Claude | VS Code | Open VSX | MCPServers.org |
+|---|---|---|---|---|---|
+| HyperLake | [0.4.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cerebrixos-org%2Fhyperlake/versions/latest) | [Listed](https://claude.ai/directory/hyperlake) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.hyperlake-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/hyperlake-mcp) | [Listed](https://mcpservers.org/servers/pypi-org-project-hyperlake) |
+| PulseLake Experience Ops | [1.0.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cerebrixos-org%2Fpulselake/versions/latest) | [Listed](https://claude.ai/directory/pulselake-ai-native-os-for-market-researchers) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.pulselake-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/pulselake-mcp) | Submitted Dec 14 |
+| Trazio | [1.0.1](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cerebrixos-org%2Ftrazio/versions/latest) | [Listed](https://claude.ai/directory/trazio) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.trazio-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/trazio-mcp) | Submitted Dec 14 |
+| Watchtower | [1.0.0](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.cerebrixos-org%2Fwatchtower/versions/latest) | [Listed](https://claude.ai/directory/watchtower) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.watchtower-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/watchtower-mcp) | Submitted Dec 14 |
+| Expert Desk | Pending publication 1.0.0 | [Listed](https://claude.ai/directory/cerebrixos-expert-desk) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.expert-desk-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/expert-desk-mcp) | Submitted Dec 14 |
+| Forward Deployed | [1.0.0](https://registry.modelcontextprotocol.io/v0.1/servers/work.forwardeployed%2Fforward-deployed/versions/latest) | [Listed](https://claude.ai/directory/forward-deployed) | [1.0.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.forward-deployed-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/forward-deployed-mcp) | [Listed](https://mcpservers.org/servers/forwardeployed-work-faq) |
+| CerebrixOS MCP Suite | — | — | [1.1.0](https://marketplace.visualstudio.com/items?itemName=cerebrixos.cerebrixos-mcp) | [Verified](https://open-vsx.org/extension/cerebrixos/cerebrixos-mcp) | — |
+
+VS Code versions refer to extension packages. Registry versions refer to server manifests. Open VSX verified refers to publisher identity. The HyperLake directory entry links to the Python package. PulseLake Experience Ops is separate from the PulseLake FAQ and simulation listings. Check the four free submissions by December 28 before resubmitting.
+
+## Connection checks
+
+| Product | MCP endpoint | OAuth metadata | Glama |
+|---|---|---|---|
+| HyperLake | `https://mcp.hyperlake.cloud/hyperlake-mcp` | [200, resource matches](https://mcp.hyperlake.cloud/.well-known/oauth-protected-resource/hyperlake-mcp) | Management confirmed |
+| PulseLake Experience Ops | `https://mcp.pulselake.co/pulselake-experience-mcp` | [200, resource matches](https://mcp.pulselake.co/.well-known/oauth-protected-resource/pulselake-experience-mcp) | Management confirmed |
+| Trazio | `https://trazio.cerebrixos.com/mcp` | [200, resource matches](https://trazio.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Management confirmed |
+| Watchtower | `https://watchtower.cerebrixos.com/mcp` | [200, resource matches](https://watchtower.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Management confirmed |
+| Expert Desk | `https://cerebrixos.com/mcp` | [200, resource matches](https://cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Approved, recheck health |
+| Forward Deployed | `https://forwardeployed.work/mcp` | [200, resource matches](https://forwardeployed.work/.well-known/oauth-protected-resource/mcp) | Unconfirmed |
+
+Check that each metadata response names the exact endpoint in its resource field. This checks discovery only. For an end-to-end check, use a designated test workspace, complete OAuth, list tools and verify a non-billable read. Record the date and outcome separately. Never commit credentials, reviewer accounts or private workspace data.
+
+## Publishing queue
+
+- [Hosted MCP Servers](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/340) closed the combined request. Submit one product per pull request in one category.
+- [Docker MCP Catalog](https://github.com/docker/mcp-registry/blob/main/CONTRIBUTING.md) needs remote metadata and authentication review. [Listing drafts](listings/) are preparation only.
+- Kiro, Gemini CLI, VS Code and Windsurf installation instructions are in the [README](README.md). Client configuration alone does not establish marketplace approval.
+- For every release, validate manifests with `python3 scripts/check_listings.py`, compare registry URLs and versions, then update the relevant row with a public receipt or listing. Leave unknown statuses unconfirmed.
+
+<details>
+<summary>Historical directory planning and CLI notes from November 2026</summary>
+
+## Directory listings
 
 Where each server is listed. Update this file when a listing goes live or changes. Checked 20 November 2026.
 
@@ -37,3 +80,4 @@ Not used: `modelcontextprotocol/servers` (third-party list retired), `punkpeye/a
 
 Once a CLI release carries `mcpName`, add its `packages` block back to that product's `server.json` and publish a new version, so the registry and the directories that copy it show both the hosted and the local install.
 
+</details>
