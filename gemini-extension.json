@@ -1,0 +1,27 @@
+{
+  "name": "cerebrixos",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to HyperLake, PulseLake, Trazio, Watchtower and CerebrixOS Expert Desk (Forward Deployed) over OAuth.",
+  "mcpServers": {
+    "hyperlake": {
+      "httpUrl": "https://mcp.hyperlake.cloud/hyperlake-mcp",
+      "trust": false
+    },
+    "pulselake": {
+      "httpUrl": "https://mcp.pulselake.co/pulselake-experience-mcp",
+      "trust": false
+    },
+    "trazio": {
+      "httpUrl": "https://trazio.cerebrixos.com/mcp",
+      "trust": false
+    },
+    "watchtower": {
+      "httpUrl": "https://watchtower.cerebrixos.com/mcp",
+      "trust": false
+    },
+    "expert-desk": {
+      "httpUrl": "https://cerebrixos.com/mcp",
+      "trust": false
+    }
+  }
+}
