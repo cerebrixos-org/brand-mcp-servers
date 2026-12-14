@@ -1,14 +1,21 @@
 # CerebrixOS MCP servers
 
-Documentation, client configuration and registry entries for the Model Context Protocol (MCP) servers from CerebrixOS companies. Each product has its own folder. This repository holds documentation only; the servers run as hosted services or ship in each product's own CLI.
+Documentation, client configuration and registry entries for the Model Context Protocol (MCP) servers from CerebrixOS companies. Expert Desk and Forward Deployed share the `cerebrixos` folder. This repository holds documentation only; the servers run as hosted services or ship in each product's own CLI.
 
 | Product | What it does | Hosted connector | Docs |
 | --- | --- | --- | --- |
 | HyperLake | Manage and query your data lake: clusters, catalogs, access policy, apps and agents | `https://mcp.hyperlake.cloud/hyperlake-mcp` | [hyperlake/](hyperlake) |
 | PulseLake Experience Ops | Create and review AI surveys and chat with Agent Copilots | `https://mcp.pulselake.co/pulselake-experience-mcp` | [pulselake/](pulselake) |
 | Trazio | Ask your AI assistant about your logs, traces, security events, robot runs and video. Read-only | `https://trazio.cerebrixos.com/mcp` | [trazio/](trazio) |
+| CerebrixOS Expert Desk | Assess business processes, request research and create reports | `https://cerebrixos.com/mcp` | [Shared Core docs](cerebrixos) |
 | Forward Deployed | Research, strategy, financial models and decks, priced and approved per job | `https://forwardeployed.work/mcp` | [cerebrixos/](cerebrixos) |
 | Watchtower | Watches reliability, change safety, security and cloud cost across your code and clouds | `https://watchtower.cerebrixos.com/mcp` | [watchtower/](watchtower) |
+
+## Published Claude connectors
+
+[Expert Desk](https://claude.ai/directory/cerebrixos-expert-desk) and [Forward Deployed](https://claude.ai/directory/forward-deployed) connect to the same Core service. Use one address per client. The four other published connectors are [HyperLake](https://claude.ai/directory/hyperlake), [PulseLake](https://claude.ai/directory/pulselake-ai-native-os-for-market-researchers), [Trazio](https://claude.ai/directory/trazio) and [Watchtower](https://claude.ai/directory/watchtower).
+
+To add Expert Desk in Claude Code, run `claude mcp add --transport http expert-desk https://cerebrixos.com/mcp`. For other clients, use the Core examples with the Expert Desk URL.
 
 Each hosted connector signs you in to your own tenant with OAuth and runs with your permissions. You need an account for the product.
 
