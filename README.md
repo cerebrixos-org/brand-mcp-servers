@@ -1,13 +1,13 @@
 # CerebrixOS MCP servers
 
-Documentation, client configuration and registry entries for the Model Context Protocol (MCP) servers from CerebrixOS companies. Expert Desk and Forward Deployed share the `cerebrixos` folder. This repository holds documentation only; the servers run as hosted services or ship in each product's own CLI.
+Documentation, client configuration and registry entries for the Model Context Protocol (MCP) servers from CerebrixOS companies. Expert Desk and Forward Deployed use separate addresses for the same Core service. This repository holds documentation only; the servers run as hosted services or ship in each product's own CLI.
 
 | Product | What it does | Hosted connector | Docs |
 | --- | --- | --- | --- |
 | HyperLake | Manage and query your data lake: clusters, catalogs, access policy, apps and agents | `https://mcp.hyperlake.cloud/hyperlake-mcp` | [hyperlake/](hyperlake) |
 | PulseLake Experience Ops | Create and review AI surveys and chat with Agent Copilots | `https://mcp.pulselake.co/pulselake-experience-mcp` | [pulselake/](pulselake) |
 | Trazio | Ask your AI assistant about your logs, traces, security events, robot runs and video. Read-only | `https://trazio.cerebrixos.com/mcp` | [trazio/](trazio) |
-| CerebrixOS Expert Desk | Assess business processes, request research and create reports | `https://cerebrixos.com/mcp` | [Shared Core docs](cerebrixos) |
+| CerebrixOS Expert Desk | Assess business processes, request research and create reports | `https://cerebrixos.com/mcp` | [expert-desk/](expert-desk) |
 | Forward Deployed | Research, strategy, financial models and decks, priced and approved per job | `https://forwardeployed.work/mcp` | [cerebrixos/](cerebrixos) |
 | Watchtower | Watches reliability, change safety, security and cloud cost across your code and clouds | `https://watchtower.cerebrixos.com/mcp` | [watchtower/](watchtower) |
 
@@ -75,6 +75,36 @@ Merge the entries you want into the `mcpServers` object in your MCP configuratio
 }
 ```
 
+## Zed, Raycast, Goose and Continue
+
+Choose one hosted connector from the table above. For Core, use either Expert Desk or Forward Deployed. These are manual setup instructions. They do not require installing the server locally.
+
+- [Zed](https://zed.dev/docs/ai/mcp) — add a remote server under `context_servers` in settings. Merge the example with existing entries. Leave the authorization header unset for browser sign-in.
+- [Raycast](https://manual.raycast.com/ai/model-context-protocol) — open **Install MCP Server**, select HTTP, enter the connector URL, then choose Dynamic OAuth and sign in.
+- [Goose](https://goose-docs.ai/docs/getting-started/using-extensions/) — add a custom extension, choose Remote Extension (Streamable HTTP), paste the URL and follow the OAuth prompt.
+- [Continue](https://docs.continue.dev/customize/mcp-tools) — configure a Streamable HTTP server as shown below. Use a client build that supports interactive OAuth. If sign-in is unavailable, do not paste tokens into a shared configuration.
+
+### Zed settings example
+
+```json
+{
+  "context_servers": {
+    "expert-desk": { "url": "https://cerebrixos.com/mcp" }
+  }
+}
+```
+
+### Continue configuration example
+
+```yaml
+mcpServers:
+  - name: Expert Desk
+    type: streamable-http
+    url: https://cerebrixos.com/mcp
+```
+
+Replace the name and URL together for another product. After connecting, check the available tools and confirm the workspace before approving actions. Charges depend on your product, plan and usage.
+
 ## Layout
 
 Every product folder contains:
@@ -86,7 +116,7 @@ Every product folder contains:
 | `server.json` | The official MCP Registry, and the directories that copy from it |
 | `glama.json` | Glama, to claim the listing |
 | `llms-install.md` | Cline and other agents that install servers for a user |
-| `icon.png` | 400 x 400 logo for Cline, Claude and other directories |
+| `icon.png` | 400 x 400 logo for Cline, Claude and other directories (Expert Desk uses [Core artwork](cerebrixos/icon.png)) |
 | `examples/` | Client configuration for Cursor, VS Code, Cline, Windsurf and others |
 
 [LISTINGS.md](LISTINGS.md) tracks which directories list each server, and [listings/](listings) holds the text to paste into each directory's form or pull request.
