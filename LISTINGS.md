@@ -22,12 +22,14 @@ VS Code versions refer to extension packages. Registry versions refer to server 
 
 | Product | MCP endpoint | OAuth metadata | Glama |
 |---|---|---|---|
-| HyperLake | `https://mcp.hyperlake.cloud/hyperlake-mcp` | [200, resource matches](https://mcp.hyperlake.cloud/.well-known/oauth-protected-resource/hyperlake-mcp) | Management confirmed |
-| PulseLake Experience Ops | `https://mcp.pulselake.co/pulselake-experience-mcp` | [200, resource matches](https://mcp.pulselake.co/.well-known/oauth-protected-resource/pulselake-experience-mcp) | Management confirmed |
-| Trazio | `https://trazio.cerebrixos.com/mcp` | [200, resource matches](https://trazio.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Management confirmed |
-| Watchtower | `https://watchtower.cerebrixos.com/mcp` | [200, resource matches](https://watchtower.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Management confirmed |
-| Expert Desk | `https://cerebrixos.com/mcp` | [200, resource matches](https://cerebrixos.com/.well-known/oauth-protected-resource/mcp) | Approved, recheck health |
-| Forward Deployed | `https://forwardeployed.work/mcp` | [200, resource matches](https://forwardeployed.work/.well-known/oauth-protected-resource/mcp) | Unconfirmed |
+| HyperLake | `https://mcp.hyperlake.cloud/hyperlake-mcp` | [200, resource matches](https://mcp.hyperlake.cloud/.well-known/oauth-protected-resource/hyperlake-mcp) | [Unhealthy](https://glama.ai/mcp/connectors/io.github.cerebrixos-org/hyperlake) |
+| PulseLake Experience Ops | `https://mcp.pulselake.co/pulselake-experience-mcp` | [200, resource matches](https://mcp.pulselake.co/.well-known/oauth-protected-resource/pulselake-experience-mcp) | [Unhealthy](https://glama.ai/mcp/connectors/io.github.cerebrixos-org/pulselake) |
+| Trazio | `https://trazio.cerebrixos.com/mcp` | [200, resource matches](https://trazio.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | [Healthy](https://glama.ai/mcp/connectors/io.github.cerebrixos-org/trazio) |
+| Watchtower | `https://watchtower.cerebrixos.com/mcp` | [200, resource matches](https://watchtower.cerebrixos.com/.well-known/oauth-protected-resource/mcp) | [Unhealthy](https://glama.ai/mcp/connectors/io.github.cerebrixos-org/watchtower) |
+| Expert Desk | `https://cerebrixos.com/mcp` | [200, resource matches](https://cerebrixos.com/.well-known/oauth-protected-resource/mcp) | [Unhealthy](https://glama.ai/mcp/connectors/com.cerebrixos/cerebrix-os-expert-desk) |
+| Forward Deployed | `https://forwardeployed.work/mcp` | [200, resource matches](https://forwardeployed.work/.well-known/oauth-protected-resource/mcp) | [Unhealthy](https://glama.ai/mcp/connectors/work.forwardeployed/forward-deployed) |
+
+Glama statuses reflect its own automated checks on December 14, 2026. A failed check may indicate missing authorization for the monitor. It does not establish an outage.
 
 Check that each metadata response names the exact endpoint in its resource field. This checks discovery only. For an end-to-end check, use a designated test workspace, complete OAuth, list tools and verify a non-billable read. Record the date and outcome separately. Never commit credentials, reviewer accounts or private workspace data.
 
@@ -46,6 +48,7 @@ Check that each metadata response names the exact endpoint in its resource field
 - Azure MCP Center has the [five-service onboarding request](https://github.com/Azure/mcp-center/issues/4#issuecomment-7032923236) and [Expert Desk alternate endpoint](https://github.com/Azure/mcp-center/issues/4#issuecomment-7685597227).
 - [Expert Desk registry preparation](https://github.com/cerebrixos-org/brand-mcp-servers/pull/11) is separate from publication. Verify the registry version and endpoint before marking it live.
 - The [combined hosted directory request](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/340) was closed and replaced by the individual requests above. Shared numbers indicate one Core entry.
+- MCP.Directory reports the repository was already submitted. PulseMCP has paused new submissions. MCP Market offered only paid submissions on December 14.
 - Kiro, Gemini CLI, VS Code and Windsurf installation instructions are in the [README](README.md). Client configuration alone does not establish marketplace approval.
 - For every release, validate manifests with `python3 scripts/check_listings.py`, compare registry URLs and versions, then update the relevant row with a public receipt or listing. Leave unknown statuses unconfirmed.
 
