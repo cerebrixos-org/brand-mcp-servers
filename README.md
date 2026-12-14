@@ -34,6 +34,47 @@ Choose one Core address (Expert Desk or Forward Deployed). Sign in with OAuth wh
 
 For setup help, email [support@cerebrixos.com](mailto:support@cerebrixos.com).
 
+## Gemini CLI
+
+Run `gemini extensions install https://github.com/cerebrixos-org/brand-mcp-servers` and review the extension before enabling it. This registers five hosted services. Core uses Expert Desk to avoid duplicate tools. Tool trust is off for every server. Use `/mcp` to check connections and follow OAuth prompts for the services you use.
+
+## VS Code
+
+Choose the connector you need and review the server URL before installing. Use just one of the two Core addresses.
+
+- [Install hyperlake in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522hyperlake%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.hyperlake.cloud%252Fhyperlake-mcp%2522%257D)
+- [Install pulselake in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522pulselake%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.pulselake.co%252Fpulselake-experience-mcp%2522%257D)
+- [Install trazio in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522trazio%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Ftrazio.cerebrixos.com%252Fmcp%2522%257D)
+- [Install expert-desk in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522expert-desk%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fcerebrixos.com%252Fmcp%2522%257D)
+- [Install forward-deployed in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522forward-deployed%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fforwardeployed.work%252Fmcp%2522%257D)
+- [Install watchtower in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522watchtower%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fwatchtower.cerebrixos.com%252Fmcp%2522%257D)
+
+## Windsurf
+
+Merge the entries you want into the `mcpServers` object in your MCP configuration, keeping any existing entries. To use Forward Deployed, replace the expert-desk entry with `"forward-deployed": {"serverUrl": "https://forwardeployed.work/mcp"}`. Sign in when prompted.
+
+```json
+{
+  "mcpServers": {
+    "hyperlake": {
+      "serverUrl": "https://mcp.hyperlake.cloud/hyperlake-mcp"
+    },
+    "pulselake": {
+      "serverUrl": "https://mcp.pulselake.co/pulselake-experience-mcp"
+    },
+    "trazio": {
+      "serverUrl": "https://trazio.cerebrixos.com/mcp"
+    },
+    "expert-desk": {
+      "serverUrl": "https://cerebrixos.com/mcp"
+    },
+    "watchtower": {
+      "serverUrl": "https://watchtower.cerebrixos.com/mcp"
+    }
+  }
+}
+```
+
 ## Layout
 
 Every product folder contains:
