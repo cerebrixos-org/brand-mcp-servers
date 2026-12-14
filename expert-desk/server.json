@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cerebrixos-org/cerebrixos-expert-desk",
+  "title": "CerebrixOS Expert Desk",
+  "description": "Assess business processes, request market research and create reports with a price per job.",
+  "websiteUrl": "https://cerebrixos.com/",
+  "repository": {
+    "url": "https://github.com/cerebrixos-org/brand-mcp-servers",
+    "source": "github",
+    "subfolder": "expert-desk"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://cerebrixos.com/mcp"
+    }
+  ]
+}
