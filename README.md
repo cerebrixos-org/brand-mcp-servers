@@ -19,6 +19,21 @@ To add Expert Desk in Claude Code, run `claude mcp add --transport http expert-d
 
 Each hosted connector signs you in to your own tenant with OAuth and runs with your permissions. You need an account for the product.
 
+## Install in Kiro
+
+Choose one Core address (Expert Desk or Forward Deployed). Sign in with OAuth when prompted. Each configuration starts with an empty auto-approval list.
+
+| Connector | Install | Privacy |
+| --- | --- | --- |
+| HyperLake | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=hyperlake&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.hyperlake.cloud%2Fhyperlake-mcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://hyperlake.cloud/privacy) |
+| PulseLake Experience Ops | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=pulselake&config=%7B%22url%22%3A%22https%3A%2F%2Fmcp.pulselake.co%2Fpulselake-experience-mcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://www.pulselake.co/privacy) |
+| Trazio | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=trazio&config=%7B%22url%22%3A%22https%3A%2F%2Ftrazio.cerebrixos.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://trazio.cerebrixos.com/privacy) |
+| CerebrixOS Expert Desk | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=expert-desk&config=%7B%22url%22%3A%22https%3A%2F%2Fcerebrixos.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://cerebrixos.com/privacy) |
+| Forward Deployed | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=forward-deployed&config=%7B%22url%22%3A%22https%3A%2F%2Fforwardeployed.work%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://cerebrixos.com/privacy) |
+| Watchtower | [Add to Kiro](https://kiro.dev/launch/mcp/add?name=watchtower&config=%7B%22url%22%3A%22https%3A%2F%2Fwatchtower.cerebrixos.com%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) | [Privacy policy](https://cerebrixos.com/privacy) |
+
+For setup help, email [support@cerebrixos.com](mailto:support@cerebrixos.com).
+
 ## Layout
 
 Every product folder contains:
