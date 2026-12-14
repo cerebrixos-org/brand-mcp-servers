@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "cerebrixos-expert-desk": {
+      "type": "http",
+      "url": "https://cerebrixos.com/mcp"
+    }
+  }
+}
