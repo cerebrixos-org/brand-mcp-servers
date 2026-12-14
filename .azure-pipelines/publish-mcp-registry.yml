@@ -30,9 +30,7 @@ stages:
   - ${{ if eq(parameters.publishRegistry, true) }}:
       - stage: Publish
         dependsOn: Validate
-        condition: and(succeeded(), eq(variables['Build.Reason'], 'Manual'), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq(variables['Build.SourceBranch'], 'refs/heads/claude/project-thread-i0umu7')))
-        variables:
-          - group: mcp-registry-publishing
+        condition: and(succeeded(), eq(variables['System.DefinitionId'], '51'), eq(variables['Build.Reason'], 'Manual'), or(eq(variables['Build.SourceBranch'], 'refs/heads/main'), eq(variables['Build.SourceBranch'], 'refs/heads/claude/project-thread-i0umu7')))
         jobs:
           - deployment: PublishRegistry
             environment: mcp-registry-production
@@ -42,6 +40,13 @@ stages:
                 deploy:
                   steps:
                     - download: none
+                    - task: AzureKeyVault@2
+                      displayName: Read the single MCP Registry publishing secret
+                      inputs:
+                        azureSubscription: 'mcp-registry-pipeline-51'
+                        KeyVaultName: 'kv-cos-digital-975b4d'
+                        SecretsFilter: 'mcp-registry-github-token-public'
+                        RunAsPreJob: false
                     - template: steps/mcp-registry.yml
                       parameters:
                         products: ${{ parameters.products }}
