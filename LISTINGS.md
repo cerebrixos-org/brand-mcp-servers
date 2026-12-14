@@ -31,10 +31,21 @@ VS Code versions refer to extension packages. Registry versions refer to server 
 
 Check that each metadata response names the exact endpoint in its resource field. This checks discovery only. For an end-to-end check, use a designated test workspace, complete OAuth, list tools and verify a non-billable read. Record the date and outcome separately. Never commit credentials, reviewer accounts or private workspace data.
 
-## Publishing queue
+## Review receipts
 
-- [Hosted MCP Servers](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/340) closed the combined request. Submit one product per pull request in one category.
-- [Docker MCP Catalog](https://github.com/docker/mcp-registry/blob/main/CONTRIBUTING.md) needs remote metadata and authentication review. [Listing drafts](listings/) are preparation only.
+| Connector | Hosted MCP Servers | Cline | TensorBlock |
+|---|---|---|---|
+| HyperLake | [Submitted #786](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/786) | [Open #4807](https://github.com/cline/mcp-marketplace/issues/4807) | [Merged #6467](https://github.com/TensorBlock/awesome-mcp-servers/pull/6467) |
+| PulseLake Experience Ops | [Submitted #787](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/787) | [Open #4808](https://github.com/cline/mcp-marketplace/issues/4808) | [Merged #6470](https://github.com/TensorBlock/awesome-mcp-servers/pull/6470) |
+| Trazio | [Submitted #788](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/788) | [Open #4804](https://github.com/cline/mcp-marketplace/issues/4804) | [Merged #6471](https://github.com/TensorBlock/awesome-mcp-servers/pull/6471) |
+| Watchtower | [Submitted #789](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/789) | [Open #4806](https://github.com/cline/mcp-marketplace/issues/4806) | [Submitted #9589](https://github.com/TensorBlock/awesome-mcp-servers/issues/9589) |
+| Expert Desk | [Submitted #790](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/790) | [Open #4809](https://github.com/cline/mcp-marketplace/issues/4809) | Shared Core via Forward Deployed |
+| Forward Deployed | [Submitted #790](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/790) | [Open #4809](https://github.com/cline/mcp-marketplace/issues/4809) | [Merged #6472](https://github.com/TensorBlock/awesome-mcp-servers/pull/6472) |
+
+- [Docker MCP Catalog #7417](https://github.com/docker/mcp-registry/pull/7417) is open for the five services, with Forward Deployed representing Core.
+- Azure MCP Center has the [five-service onboarding request](https://github.com/Azure/mcp-center/issues/4#issuecomment-7032923236) and [Expert Desk alternate endpoint](https://github.com/Azure/mcp-center/issues/4#issuecomment-7685597227).
+- [Expert Desk registry preparation](https://github.com/cerebrixos-org/brand-mcp-servers/pull/11) is separate from publication. Verify the registry version and endpoint before marking it live.
+- The [combined hosted directory request](https://github.com/sylviangth/awesome-remote-mcp-servers/pull/340) was closed and replaced by the individual requests above. Shared numbers indicate one Core entry.
 - Kiro, Gemini CLI, VS Code and Windsurf installation instructions are in the [README](README.md). Client configuration alone does not establish marketplace approval.
 - For every release, validate manifests with `python3 scripts/check_listings.py`, compare registry URLs and versions, then update the relevant row with a public receipt or listing. Leave unknown statuses unconfirmed.
 
