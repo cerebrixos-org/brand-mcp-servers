@@ -1,5 +1,7 @@
 # Watchtower MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cerebrixos-org-brand-mcp-servers-a89435bd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cerebrixos-org-brand-mcp-servers-a89435bd)
+
 **Ask Claude, ChatGPT or any MCP client what needs attention across your code and clouds: security, cost, drift and change safety.**
 
 Watchtower watches reliability, change safety, security and cost across your Azure, AWS and Google Cloud accounts and the repositories behind them, and reports what needs attention. The MCP server lets an AI assistant read your findings, reports and compliance assessments and start scans. Infrastructure only ever changes through a pull request a person merges; no MCP tool runs commands or opens a pull request on its own.
